@@ -1,0 +1,398 @@
+$font-stack: 'Jost', sans-serif;
+
+$squid-blue: #83c5be;
+$squid-lightblue: #9ed8d2;
+$wave-dark: #2f998e;
+$wave-light: #49a79d;
+$success: #217970;
+$error: #792146;
+
+$tablet: 960px;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: $squid-blue;
+  color: black;
+  font-family: $font-stack;
+  font-weight: 500;
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+#root {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  border-radius: 0;
+  color: black;
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid black;
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem 1rem;
+  text-align: center;
+  &__logo {
+    width: 12rem;
+  }
+  &__brand {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 0.75em;
+    margin: 0;
+  }
+  &__intro {
+    margin: 0;
+    padding: 3rem 1.5rem 1rem;
+  }
+  &__intro-top {
+    display: inline-block;
+    font-size: 1.75rem;
+    position: relative;
+    &::before,
+    &::after {
+      border-top: 1px solid black;
+      content: '';
+      position: absolute;
+      top: 0.75em;
+      width: 2rem;
+    }
+    &::before {
+      margin-right: 1rem;
+      right: 100%;
+    }
+    &::after {
+      left: 100%;
+      margin-left: 1rem;
+    }
+  }
+  &__intro-bottom {
+    display: block;
+    font-size: 2.75rem;
+    line-height: 1.2;
+  }
+  &--small {
+    align-items: flex-start;
+    padding: 1rem 2rem;
+    width: 100%;
+    .header__nav {
+      align-items: center;
+      display: flex;
+      text-decoration: none;
+    }
+    .header__logo {
+      width: 4rem;
+    }
+    .header__brand {
+      font-size: 2rem;
+    }
+  }
+}
+
+.main {
+  flex-grow: 1;
+  max-width: 44rem;
+  padding: 0 1.5rem;
+  width: 100%;
+  &--page {
+    line-height: 1.5;
+    max-width: 40rem;
+    padding-bottom: 2rem;
+    h2 {
+      margin: 1.5rem 0 0;
+    }
+    p,
+    ul {
+      margin: 0.5rem 0;
+    }
+  }
+  &--missing {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  &__title {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.form {
+  &__group {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
+    @media (min-width: $tablet) {
+      align-items: center;
+      flex-direction: row;
+    }
+  }
+  &__group--button {
+    align-items: flex-end;
+    @media (min-width: $tablet) {
+      justify-content: flex-end;
+    }
+  }
+  &__label {
+    font-size: 1.75rem;
+    font-weight: 500;
+    @media (min-width: $tablet) {
+      width: 11rem;
+    }
+  }
+  &__input {
+    background: white;
+    border: 2px solid black;
+    font-size: 1.5rem;
+    min-width: 0;
+    padding: 1rem;
+    @media (min-width: $tablet) {
+      flex: 1;
+    }
+  }
+  &__hint {
+    margin: 0;
+    @media (min-width: $tablet) {
+      padding-left: 11rem;
+    }
+  }
+  &__button {
+    background: $squid-lightblue;
+    border: 2px solid black;
+    font-size: 1.75rem;
+    min-width: 10rem;
+    padding: 0.75rem 2rem;
+    transition: background-color 0.5s ease;
+    &:hover,
+    &:active {
+      background: white;
+    }
+  }
+}
+
+.results {
+  color: white;
+  margin: 1rem 0 2rem;
+  overflow-wrap: anywhere;
+  padding: 1.5rem 2rem;
+  position: relative;
+  h2 {
+    margin: 0;
+  }
+  p,
+  ol {
+    margin: 0.5rem 0 0;
+  }
+  &::after {
+    border-left: 1rem solid transparent;
+    border-right: 1rem solid transparent;
+    bottom: -1rem;
+    content: '';
+    position: absolute;
+    right: 2rem;
+  }
+  &__row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: space-between;
+  }
+  &__id {
+    font-size: 2rem;
+  }
+  &__copy {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 1.125rem;
+    padding: 0.5rem 1rem;
+    &:hover {
+      background: white;
+      color: black;
+    }
+  }
+  :focus-visible {
+    outline-color: white;
+  }
+  div + div h2 {
+    margin-top: 1rem;
+  }
+  &--success {
+    background: $success;
+    &::after {
+      border-top: 1rem solid $success;
+    }
+  }
+  &--error {
+    background: $error;
+    &::after {
+      border-top: 1rem solid $error;
+    }
+  }
+}
+
+.examples {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0 0;
+  &__button {
+    background: none;
+    border: 0;
+    font-size: inherit;
+    padding: 0.5rem 0;
+    text-decoration: underline;
+  }
+}
+
+.help {
+  font-size: 1.5rem;
+  margin: 1rem 0 2rem;
+  text-align: right;
+}
+
+.squiggle {
+  height: 3rem;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  width: 12rem;
+  &__line {
+    background: radial-gradient(16px, transparent, transparent 4px, black 4px, black 10px, transparent 11px);
+    background-size: 30px 40px;
+    height: 20px;
+    position: absolute;
+    width: 200px;
+  }
+  &__line--alt {
+    background-position: 0 -20px;
+    left: 15px;
+    top: 20px;
+  }
+}
+
+.footer {
+  position: relative;
+}
+
+.animation-button {
+  background: $squid-lightblue;
+  border: 2px solid black;
+  border-radius: 50%;
+  box-shadow: 3px 3px 3px rgb(0 0 0 / 50%);
+  font-size: 1rem;
+  font-weight: 500;
+  height: 4rem;
+  padding: 0;
+  position: absolute;
+  right: 2rem;
+  transition: all 0.5s ease;
+  width: 4rem;
+  z-index: 1;
+  &:hover,
+  &:active {
+    background: white;
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.ocean {
+  height: 15rem;
+  overflow: hidden;
+  position: relative;
+  width: 100vw;
+}
+
+.wave {
+  animation: move 5s linear infinite alternate;
+  bottom: 0;
+  display: flex;
+  // Extra colour past the last circle, so wide screens are covered too.
+  min-width: calc(100% + 5rem);
+  position: absolute;
+  .ocean--paused & {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+  &--back {
+    background: $wave-dark;
+    height: 9.375rem;
+  }
+  &--middle {
+    animation-direction: alternate-reverse;
+    animation-duration: 4s;
+    background: $wave-light;
+    height: 3.125rem;
+  }
+}
+
+.circle {
+  border-radius: 50%;
+  flex: none;
+  height: 6.25rem;
+  position: relative;
+  top: -3.125rem;
+  width: 6.25rem;
+  .wave--back &:nth-of-type(even) {
+    background: $wave-dark;
+  }
+  .wave--back &:nth-of-type(odd) {
+    background: $squid-blue;
+  }
+  .wave--middle &:nth-of-type(even) {
+    background: $wave-light;
+  }
+  .wave--middle &:nth-of-type(odd) {
+    background: $wave-dark;
+  }
+}
+
+@keyframes move {
+  100% {
+    transform: translateX(-5rem);
+  }
+}
