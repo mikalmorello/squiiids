@@ -115,7 +115,9 @@ function Homepage() {
     <>
       <header className="header">
         <img className="header__logo" src={asset('squid.png')} alt="" />
-        <h1 className="header__brand">Squiiids</h1>
+        <h1 className="header__brand">
+          Squiiids <span className="header__beta">Beta</span>
+        </h1>
         <p className="header__intro">
           <span className="header__intro-top">Media Platform</span>
           <span className="header__intro-bottom">ID Finder</span>
@@ -185,6 +187,7 @@ function SmallHeader() {
       <a className="header__nav" href={home}>
         <img className="header__logo" src={asset('squid.png')} alt="" />
         <span className="header__brand">Squiiids</span>
+        <span className="header__beta">Beta</span>
       </a>
     </header>
   )
