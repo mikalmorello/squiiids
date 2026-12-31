@@ -73,6 +73,20 @@ button {
     font-weight: 700;
     line-height: 0.75em;
     margin: 0;
+    position: relative;
+  }
+  &__beta {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    margin-left: 0.4rem;
+    vertical-align: super;
+  }
+  // Out of the flow, so the big title stays centred.
+  h1 &__beta {
+    left: 100%;
+    position: absolute;
+    top: 0;
   }
   &__intro {
     margin: 0;
@@ -118,6 +132,10 @@ button {
     }
     .header__brand {
       font-size: 2rem;
+    }
+    .header__beta {
+      position: relative;
+      top: -0.5rem;
     }
   }
 }
