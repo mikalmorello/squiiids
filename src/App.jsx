@@ -174,10 +174,7 @@ function Homepage() {
           ))}
         </div>
         <p className="help">
-          <a href="#help">Need help?</a>{' '}
-          <button className="help__contact" type="button" data-contact-open>
-            Contact
-          </button>
+          <a href="#help">Need help?</a>
         </p>
       </main>
     </>
@@ -264,7 +261,6 @@ export default function App({ page }) {
   return (
     <>
       {view}
-      <contact-form popup="" site="Squiiids" form-id="xqpbjnbv"></contact-form>
       <Waves />
     </>
   )

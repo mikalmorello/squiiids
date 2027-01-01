@@ -29,7 +29,3 @@ npm run build
 Pushing to `main` runs `.github/workflows/deploy.yml`, which publishes to GitHub Pages. In the repository settings, Pages must have its source set to GitHub Actions.
 
 The branch `pre-ai` holds the code as it was before AI changes.
-
-## Contact form
-The Contact link opens the shared form in `public/contact-form.js`, kept the same on every site. Messages go through
-Formspree (free plan).

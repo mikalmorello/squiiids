@@ -306,22 +306,6 @@ button {
   font-size: 1.5rem;
   margin: 1rem 0 2rem;
   text-align: right;
-  &__contact {
-    background: none;
-    border: 0;
-    font: inherit;
-    margin-left: 1rem;
-    padding: 0;
-    text-decoration: underline;
-  }
-}
-
-contact-form {
-  --contact-accent: #{$squid-lightblue};
-  --contact-on-accent: black;
-  --contact-field: white;
-  --contact-line: black;
-  --contact-surface: #{$squid-blue};
 }
 
 .squiggle {
